@@ -1,0 +1,27 @@
+# Node / CDK
+node_modules/
+dist/
+cdk.out/
+*.js
+*.d.ts
+!jest.config.js
+
+# macOS / editor
+.DS_Store
+*.swp
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Lambda layer binaries - do NOT commit the prebuilt psycopg2 layer.
+# It is a platform-specific binary (~12 MB). Build it at deploy time
+# (pip install psycopg2-binary -t layers/psycopg2/python/ on an
+# Amazon Linux x86_64 host) or reference a public psycopg2 layer ARN.
+layers/psycopg2/python/
+
+# Local config / secrets - never commit real values
+config/fleet-manifest.json
+*.env

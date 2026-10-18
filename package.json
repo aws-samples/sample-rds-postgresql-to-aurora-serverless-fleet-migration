@@ -1,0 +1,26 @@
+{
+  "name": "aurora-migration-orchestrator",
+  "version": "1.0.0",
+  "description": "RDS PostgreSQL to Aurora Serverless v2 Migration Pipeline - Step Functions + Lambda",
+  "scripts": {
+    "build": "tsc",
+    "watch": "tsc -w",
+    "cdk": "cdk",
+    "deploy": "cdk deploy",
+    "destroy": "cdk destroy",
+    "synth": "cdk synth",
+    "diff": "cdk diff"
+  },
+  "dependencies": {
+    "aws-cdk-lib": "^2.150.0",
+    "constructs": "^10.3.0"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "devDependencies": {
+    "@types/node": "^20.14.0",
+    "typescript": "^5.5.0",
+    "aws-cdk": "^2.150.0"
+  }
+}

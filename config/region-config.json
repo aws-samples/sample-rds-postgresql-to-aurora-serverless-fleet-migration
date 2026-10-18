@@ -1,0 +1,33 @@
+{
+  "_comment": "EXAMPLE fleet layout only. Replace the Regions and instanceCount values with your own; scripts/discover_fleet.py can generate this automatically by scanning a Region.",
+  "regions": {
+    "us-east-1": {
+      "executionOrder": 1,
+      "maxConcurrencyReplica": 3,
+      "maxConcurrencyCutover": 2,
+      "instanceCount": 10,
+      "description": "Smallest fleet - proving ground"
+    },
+    "us-west-2": {
+      "executionOrder": 2,
+      "maxConcurrencyReplica": 5,
+      "maxConcurrencyCutover": 3,
+      "instanceCount": 20,
+      "description": "Moderate fleet"
+    },
+    "eu-west-1": {
+      "executionOrder": 3,
+      "maxConcurrencyReplica": 5,
+      "maxConcurrencyCutover": 3,
+      "instanceCount": 20,
+      "description": "Medium fleet"
+    },
+    "ap-southeast-2": {
+      "executionOrder": 4,
+      "maxConcurrencyReplica": 6,
+      "maxConcurrencyCutover": 4,
+      "instanceCount": 30,
+      "description": "Largest fleet - most critical tenants"
+    }
+  }
+}
