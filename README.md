@@ -65,7 +65,7 @@ rds-aurora-migration-pipeline/
     fleet/                         discover_region, load_manifest, dispatch_batch,
                                    monitor_batch, tier_gate
     shared/                        shared constants
-    layers/psycopg2/               PostgreSQL driver Lambda layer (see note below)
+    layers/psycopg2/               PostgreSQL driver Lambda layer (build before deploy; see note below)
   scripts/
     deploy-pipeline.sh             Interactive VPC/subnet selection + CDK deploy
     discover_fleet.py              Scan a Region, size ACUs, assign tiers, seed manifest
@@ -135,11 +135,26 @@ data divergence; it requires a DMS replication instance to already exist in the 
 
 ## psycopg2 Lambda layer
 
-`layers/psycopg2/` contains a prebuilt `psycopg2-binary` for the Lambda Python 3.12 runtime.
-It is a platform-specific binary. For a clean repository, consider excluding it from version
-control and building it during deployment instead (for example, `pip install
-psycopg2-binary -t layers/psycopg2/python/` on an Amazon Linux x86_64 build host, or use a
-public psycopg2 layer ARN).
+The Lambda handlers connect to PostgreSQL using `psycopg2`, which is a platform-specific
+binary. It is intentionally not committed to this repository, so `layers/psycopg2/` ships
+without the binary and you must populate it once before your first deployment. The
+`.gitignore` excludes `layers/psycopg2/python/`, and the CDK stack expects the layer asset at
+`layers/psycopg2/` (see `lambda.Code.fromAsset('layers/psycopg2')` in
+`lib/migration-pipeline-stack.ts`).
+
+Build the layer on an Amazon Linux x86_64 host (or an equivalent container) so the compiled
+binary matches the Lambda Python 3.12 runtime:
+
+```bash
+pip install psycopg2-binary -t layers/psycopg2/python/
+```
+
+This produces `layers/psycopg2/python/psycopg2/...`, which CDK then packages as a Lambda
+layer. Until you run it, `cdk synth` and `cdk deploy` fail because the asset directory is
+empty. Rebuild if you change the Python runtime version.
+
+As an alternative to building the binary, reference a public psycopg2 Lambda layer ARN for
+your Region and wire it into the stack in place of the `fromAsset` layer.
 
 ## Deployment guide
 
